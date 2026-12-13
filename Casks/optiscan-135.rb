@@ -1,0 +1,36 @@
+cask "optiscan-135" do
+  version "0.1.0"
+  sha256 "523d2d442f6a1486d1ef4a712c70fd62c8a8c92858641df8c269d3728a197a3b"
+
+  url "https://github.com/sasha-nordiclab/optiscan135/releases/download/v#{version}/OptiScan-135-#{version}-arm64.dmg"
+  name "NordicLab OptiScan 135"
+  desc "Open driver and film editor for the Plustek OpticFilm 135 scanner"
+  homepage "https://github.com/sasha-nordiclab/optiscan135"
+
+  livecheck do
+    url :url
+    strategy :github_latest
+  end
+
+  depends_on arch: :arm64
+  depends_on macos: ">= :sonoma"
+
+  app "OptiScan 135.app"
+
+  # The application is signed ad hoc, not with an Apple Developer ID, so Gatekeeper would refuse a quarantined copy.
+  postflight do
+    system_command "/usr/bin/xattr",
+                   args: ["-dr", "com.apple.quarantine", "#{appdir}/OptiScan 135.app"]
+  end
+
+  zap trash: [
+    "~/Library/Application Support/OptiScan",
+    "~/Library/Application Support/OptiScan 135",
+    "~/Library/Logs/OptiScan 135",
+  ]
+
+  caveats <<~EOS
+    Quit Plustek QuickScan Plus before you connect: only one program can talk to the scanner.
+    Your scans are kept in ~/Documents/OptiScan and are not removed with the application.
+  EOS
+end

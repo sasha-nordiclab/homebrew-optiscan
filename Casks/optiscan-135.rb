@@ -1,6 +1,6 @@
 cask "optiscan-135" do
-  version "0.2.0"
-  sha256 "5d0a5f6c0033189a7c2d9cc7cb615167b509df230d3399c7e650e8c58793967f"
+  version "0.2.1"
+  sha256 "21f55ae25719c09b24a0938d2061dcd87cb11afecd284eb0501a2f89f22cdd31"
 
   url "https://github.com/sasha-nordiclab/optiscan135/releases/download/v#{version}/OptiScan-135-#{version}-arm64.dmg"
   name "NordicLab OptiScan 135"
@@ -35,3 +35,4 @@ cask "optiscan-135" do
     Your scans are kept in ~/Documents/OptiScan and are not removed with the application.
   EOS
 end
+

@@ -1,6 +1,6 @@
 cask "optiscan-135" do
-  version "0.1.3"
-  sha256 "95b1bab35f3f1b5a34c511edd423eafcf2f254c2cb11961cc3ca370f4d504523"
+  version "0.2.0"
+  sha256 "5d0a5f6c0033189a7c2d9cc7cb615167b509df230d3399c7e650e8c58793967f"
 
   url "https://github.com/sasha-nordiclab/optiscan135/releases/download/v#{version}/OptiScan-135-#{version}-arm64.dmg"
   name "NordicLab OptiScan 135"

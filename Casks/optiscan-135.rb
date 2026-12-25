@@ -1,6 +1,9 @@
+# The cask of the Mac application, for the tap sasha-nordiclab/homebrew-optiscan (goes to Casks/optiscan-135.rb):
+#   brew install --cask sasha-nordiclab/optiscan/optiscan-135
+# packaging/macos/release.sh writes a copy with the version and the checksum of the disk image it made.
 cask "optiscan-135" do
-  version "0.2.1"
-  sha256 "21f55ae25719c09b24a0938d2061dcd87cb11afecd284eb0501a2f89f22cdd31"
+  version "0.3.0"
+  sha256 "8c66beda067abe5556f1e37109d74066297fee85561a54064112f19e060de591"
 
   url "https://github.com/sasha-nordiclab/optiscan135/releases/download/v#{version}/OptiScan-135-#{version}-arm64.dmg"
   name "NordicLab OptiScan 135"
@@ -32,7 +35,6 @@ cask "optiscan-135" do
 
   caveats <<~EOS
     Quit Plustek QuickScan Plus before you connect: only one program can talk to the scanner.
-    Your scans are kept in ~/Documents/OptiScan and are not removed with the application.
+    Your scans are kept in ~/OptiScan (up to 0.2.1 in ~/Documents/OptiScan) and are not removed with the application.
   EOS
 end
-

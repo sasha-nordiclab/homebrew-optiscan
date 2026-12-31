@@ -2,8 +2,8 @@
 #   brew install --cask sasha-nordiclab/optiscan/optiscan-135
 # packaging/macos/release.sh writes a copy with the version and the checksum of the disk image it made.
 cask "optiscan-135" do
-  version "0.3.6"
-  sha256 "03a75f5cce8a4be65f539a8d51816592e2b0e638c9e6ebec2445da94ed875a0a"
+  version "0.4.0"
+  sha256 "d98f5584938f79ddf235b7c57ac967feb0cbf8f7b1cce07ec90481f667aef425"
 
   url "https://github.com/sasha-nordiclab/optiscan135/releases/download/v#{version}/OptiScan-135-#{version}-arm64.dmg"
   name "NordicLab OptiScan 135"
